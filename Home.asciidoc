@@ -36,11 +36,13 @@
     webpack.config.js                  # 公共配置
     webpack.dev.js                     # 开发配置
     webpack.release.js                 # 发布配置
+    tsconfig.js                        # ts配置文件
     package.json                        
     READNE.md
 
-   http://div.io/topic/1782
+    -  http://div.ioopic/1782
 
 ## 基础基本结构生成
-   https://github.com/StevenIseki/react-router-webpack-example
-   https://github.com/xiaoyann/webpack-react-redux-es6-boilerplate
+    
+   -  https://github.com/StevenIseki/react-router-webpack-example
+   -  https://github.com/xiaoyann/webpack-react-redux-es6-boilerplate
