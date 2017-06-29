@@ -61,6 +61,11 @@
    - 模块化路由按需加载
    - react-router详细讲解
 
+## promise、fetch引入
+   - promise
+   - fetch
+   - promise详细讲解
+
 ## webpack
    - 编译ts、tsx
    - 编译js、jsx
