@@ -4,23 +4,38 @@
    mock                                # mock server/data
    node_modules                        
    src                                 # 项目源码
-    |-- components                     # 组件目录
-    |   |-- *.tsx
-    |-- actions
-    |   |-- actionType.ts
-    |   |-- action.ts         
-    |-- reducers 
-    |   |-- index.js
-    |-- container
-    |   |-- *.tsx
-    |-- style
-    |   |-- css                       # 公共CSS目录
+    |-- module                         # 项目模块(只有一个模块,这层目录可以省略)
+    |   |-- components                 # 组件组件
+    |   |   |-- *.tsx
+    |   |-- actions                    # 项目action
+    |   |   |-- actionType.ts
+    |   |   |-- action.ts         
+    |   |-- reducers                   # 项目reducer
+    |   |   |-- index.ts
+    |   |-- containers                 # 项目view 
+    |   |   |-- *.tsx
+    |   |-- service                    # 项目service
+    |   |   |-- *.ts
+    |   |-- css                        # 项目css
+    |   |   |-- *.scss
+    |   |   |-- index.ts
+    |   |-- locale                     # 国际化文件
+    |   |-- route.ts                   # 模块入口路由定义(按需加载)
+    |   |-- index.tsx                  # 模块入口引入文件
+    |   |-- routes.ts                  # 模块入口子路由定义
+    |-- public                         # 项目静态资源公共目录
+    |   |-- css                        # 公共CSS目录
     |   |   |-- common.scss
-    |   |-- img                       # 公共图片目录
+    |   |-- img                        # 公共图片目录
     |   |   |-- xx.png
-    webpack.config.js                 # 公共配置
-    webpack.dev.js                    # 开发配置
-    webpack.release.js                # 发布配置
+    |-- util                           # 公共util目录
+    |   |-- *.ts
+    index.html                         # 访问的入口
+    entry.tsx                          # js入口文件
+    |-- App.tsx                        # 初始化redux store\国际化
+    webpack.config.js                  # 公共配置
+    webpack.dev.js                     # 开发配置
+    webpack.release.js                 # 发布配置
     package.json                        
     READNE.md
 
