@@ -42,7 +42,42 @@
 
     -  http://div.ioopic/1782
 
-## 基础基本结构生成
-    
+## 基本代码结构生成
    -  https://github.com/StevenIseki/react-router-webpack-example
    -  https://github.com/xiaoyann/webpack-react-redux-es6-boilerplate
+
+## redux引入, 结合react
+   - action
+   - dipatch
+   - reducer
+   - redux结合react
+   - redux详细讲解
+
+## typescript引入
+   - action
+   - typescrip详细讲解
+
+## react-router引入
+   - 模块化路由按需加载
+   - react-router详细讲解
+
+## webpack
+   - 编译ts、tsx
+   - 编译js、jsx
+   - 编译scss、css
+   - 合并 js、css
+   - 分离css、js bundle
+     - webpack css: ExtractTextWebpackPlugin
+     - webpack js: CommonsChunkPlugin
+     - 代码动态分离：require.ensure()
+   - 压缩 js、css
+   - md5 js、css
+   - html template 动态生成
+   - 环境变量featureFlag定义、替换
+   - 支持开发、测试、发布打包区分
+   - 支持开发、测试、发布 静态资源前缀路径配置
+   - 支持静态资源打包copy: https://fakefish.github.io/react-webpack-cookbook/Running-a-workflow.html
+   - 支持变更热编译,浏览器自动刷新
+
+## mock server模拟
+   - 支持本地访问， ip可访问
