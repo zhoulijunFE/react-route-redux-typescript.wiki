@@ -78,6 +78,7 @@
    - 支持开发、测试、发布 静态资源前缀路径配置
    - 支持静态资源打包copy: https://fakefish.github.io/react-webpack-cookbook/Running-a-workflow.html
    - 支持变更热编译,浏览器自动刷新
+   - webpack详细讲解
 
 ## mock server模拟
    - 支持本地访问， ip可访问
