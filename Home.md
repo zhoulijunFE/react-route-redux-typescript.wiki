@@ -46,6 +46,7 @@
 ## 基本代码结构生成
    -  https://github.com/StevenIseki/react-router-webpack-example
    -  https://github.com/xiaoyann/webpack-react-redux-es6-boilerplate
+   -  https://facebook.github.io/react/docs/installation.html#creating-a-new-application
 
 ## redux引入, 结合react
    ![image](http://facebook.github.io/flux/img/flux-simple-f8-diagram-with-client-action-1300w.png) 
@@ -115,8 +116,29 @@ const register = (state = {}, action:any) => {
    - redux详细讲解
      -  http://cn.redux.js.org/docs/basics/DataFlow.html
 ## typescript引入
-   - action
+   - ts实现例子
+     - https://github.com/Microsoft/TypeScript-React-Conversion-Guide
+     - https://github.com/Microsoft/TypeScript-React-Starter
+   - tsconfig.js基本配置(webpack ts-loader读取)
+     ```
+      {
+        "compilerOptions": {
+        "outDir": "./dist/", 
+        "sourceMap": true,
+        "noImplicitAny": true, //支持:any
+        "module": "commonjs", //模块编译支持commonjs(node写法)
+        "target": "es5",  //被编译es5
+        "jsx": "react",
+        "lib": ["es2017", "dom"] //ts编译库
+      },
+      "include": [
+        "./src/**/*",
+        "./custom.d.ts"
+      ]
+     }
+     ```
    - typescrip详细讲解
+     - https://www.typescriptlang.org/docs
 
 ## react-router引入
    - 模块化路由按需加载
