@@ -137,6 +137,15 @@ const register = (state = {}, action:any) => {
       ]
      }
      ```
+   - ts声明方式:
+     - 1)  package.json @types引入: https://www.npmjs.com/package/@types/react(替换对应)
+     ```
+       判断types中是否存在:
+       npm install typings --global
+       typings search --name react(替换存在的项目)
+     ```
+      - 2) declare module * (declare var * ) 声明模块(js变量)
+
    - typescrip详细讲解
      - https://www.typescriptlang.org/docs
 
