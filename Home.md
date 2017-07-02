@@ -85,7 +85,6 @@ const register = (state = {}, action:any) => {
      }
 ```
    - redux结合react
-     ```
        - 将 react 组件连接到 Redux 并且让它能够 dispatch actions 以及从 Redux store 读取到 state
        - 引入react-redux提供的 Provider，并且在渲染之前将根组件包装进 <Provider>
        ```
@@ -109,7 +108,6 @@ const register = (state = {}, action:any) => {
          ```
          
        - 引入React Redux
-     ```
      ```
         this.props.dispatch(fetchRegister());
      ```
@@ -260,52 +258,53 @@ const register = (state = {}, action:any) => {
      - fetch http参数设置: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 
    ## webpack
-   - 编译ts、tsx-->读取tsconfig.js
-    ```
-    { test: /\.tsx?$/, use: 'ts-loader' }, //ts loader 早于 js loader
-    ```
+   - 编译ts、tsx-->读取tsconfig.js                      
+  ```
+    { test: /\.tsx?$/, use: 'ts-loader' }, //ts loader  早于 js loader
+  ```
    - 编译js、jsx
-    ```
+  ```
     { test: /\.jsx?$/, exclude: /node_modules/, use: 'babel-loader' }
-    ```
+  ```
    - 编译scss、css
-    ```
-    {
-       test: /.css$/,
-       use: ExtractTextPlugin.extract({ ---> ExtractTextPlugin处理css分片
+  ```
+     {
+        test: /.css$/,
+        use: ExtractTextPlugin.extract({ ---> ExtractTextPlugin处理css分片
            fallback: "style-loader",
            use: "css-loader!sass-loader"
-       })
-    },
-    plugins引入: new ExtractTextPlugin('[name]-[chunkhash:8].css'),
-    ```
+        })
+     }
+     plugins引入: new ExtractTextPlugin('[name]-[chunkhash:8].css')
+  ```
    - 分离css、js bundle
      - webpack css: ExtractTextWebpackPlugin
      - webpack js: CommonsChunkPlugin
-      ```
+  ```
        entry: {
          vendor: ['react', 'react-redux', 'redux-thunk', 'react-router']
        }
        plugins定义:  new webpack.optimize.CommonsChunkPlugin({
          name: ['vendor']
        })
-      ```
+  ```
      - 代码动态分离：require.ensure()
+
    - 压缩 js、css
-    ```
+  ```
       new webpack.optimize.UglifyJsPlugin({
         compress: {
           warnings: false
         }
       }),
-    ```
+  ```
    - md5 js、css
-    ```
+  ```
       filename: '[name]-[hash].min.js', -->entry中定义hash
       chunkFilename: '[name].[chunkhash:8].js', -->分片文件hash
-    ```
+  ```
    - html template 动态生成
-    ```
+  ```
        index初始模板: <%= htmlWebpackPlugin.options.title %>
        plugins:定义
         new HtmlWebpackPlugin({
@@ -318,60 +317,70 @@ const register = (state = {}, action:any) => {
           isColumbus: isColumbus,
           locale: isColumbus ? 'en_US' : 'zh_CN',
        }),
-    ```
+  ```
    - 环境变量featureFlag定义、替换-->代码中引用process.env. NODE_ENV替换isProduction
-    ```
+  ```
       new webpack.DefinePlugin({
         'process.env': {
            'NODE_ENV': isProduction
         }
       }),
-    ``` 
+  ```
    - 支持开发、测试、发布打包区分
-      ```
+  ```
      package.json添加
         "compile": "rm -rf ./dist ./web-user.tar.gz && webpack --config webpack.config.js && tar -zcvf web-user.tar.gz ./dist ",
         "build": "cross-env NODE_ENV=production npm run compile",
         "build-columbus": "cross-env NODE_ENV=production COLUMBUS=true npm run compile"
-      ```
+  ```
    - 支持开发、测试、发布 静态资源前缀路径配置
-    ```
+  ```
       const staticPath = process.env.DEV_TEST === 'true' ? 's1.test.*' : 's1.*.*';
       new HtmlWebpackPlugin({
          staticPath: 'index.html'
       })
-    ```
+  ```
    - 支持源码打包, chrome源码调试
-    ```
+  ```
       devtool: 'source-map',
-    ```
+  ```
    - 支持静态资源打包copy
-    ```
+  ```
       new CopyPlugin([
         {
           from: vendorsPath,
           to: './vendors/',
           force: false,
         }
-    ```
+  ```
    - 支持变更热编译,浏览器自动刷新
-     // 待补充
+     ```
+       //待补充
+     ```
    - webpack详细讲解
      - https://doc.webpack-china.org
      - https://fakefish.github.io/react-webpack-cookbook/index.html
      - 打包原理: https://cnodejs.org/topic/5867bb575eac96bb04d3e301
 
 ## 国际化实现
-国际化实现  zh_cn 、 zh_tw 、 en_us: https://github.com/yahoo/react-intl/wiki/API#formatjs-internationalization-formatters
+    ```
+     //待补充
+    ```
 
 ## mock server模拟
+   - fetch-mock研究:
+       - http://www.wheresrhys.co.uk/fetch-mock/
+   - express-mock研究: 
+     - 原理: 1)web-dev-server开一个端口为port1: mock server   2)express 开一个端口为port2: proxy server  3)express路由匹配方式，返回假数据
+                
    - 支持本地访问， ip可访问
-         4.fetch -mock引入:  https://www.npmjs.com/package/fetch-mock
-fetch-mock: http://www.wheresrhys.co.uk/fetch-mock/
-    fetch-mock vs express-mock:  1)响应模拟  2）mock data 修改是否热编译 3）localhost跨域
-   支持mock：
-                     1）开一个mock server，只有路由功能，返回假数据。
-                 2）在webpack-dev-server  websocket中加上proxy，把对server的请求都转发给proxy，因为是后端做的，所以不存在跨域的东西
+
+   - fetch-mock vs express-mock: 
+     - fetch-mock没有真正发送http请求,所有本地mock可以模拟各种 http status  
+     - fetch-mock data支持热编译 
+     - express-mock支持本地跨域请求远程服务器, 并且可以真实登录数据
+     - express-mock支持部分接口mock,部分接口走远程
+
         支持watch 启动
 https://medium.com/@pcruz7/frontend-development-with-webpack-json-server-tape-and-npm-pt-1-62c7601b62c1
 https://doc.webpack-china.org/configuration/dev-server/#devserver-proxy
