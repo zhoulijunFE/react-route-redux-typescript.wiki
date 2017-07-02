@@ -41,7 +41,7 @@
     package.json                        
     READNE.md
 ```
--   http://div.ioopic/1782
+-   https://segmentfault.com/a/1190000005969488#articleHeader15
 
 ## 基本代码结构生成
    -  https://github.com/StevenIseki/react-router-webpack-example
