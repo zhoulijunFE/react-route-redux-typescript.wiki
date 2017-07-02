@@ -50,7 +50,7 @@
 ## redux引入, 结合react
    ![image](http://facebook.github.io/flux/img/flux-simple-f8-diagram-with-client-action-1300w.png) 
 
--   action
+-   action(异步action, 添加thunk-middleware中间件)
 ```
 const requestRegister = () => ({
          type: actionType.REQUEST_REGISTER
@@ -84,9 +84,36 @@ const register = (state = {}, action:any) => {
      }
 ```
    - redux结合react
-     
+     ```
+       - 将 react 组件连接到 Redux 并且让它能够 dispatch actions 以及从 Redux store 读取到 state
+       - 引入react-redux提供的 Provider，并且在渲染之前将根组件包装进 <Provider>
+       ```
+          <Provider store={store}>
+             <App/>
+          </Provider>
+       ``` 
+       - react-redux 提供的 connect() 方法将包装好的组件连接到Redux
+         - mapStateToProps: 把当前 Redux store state 映射到展示组件的 props 中(代替store.subscribe())
+         - mapDispatchToProps: 方法接收 dispatch() 方法并返回期望注入到展示组件的 props 中的回调方法
+         ```
+           const mapStateToProps = (state:any, ownProps:any) => {
+             const { register } = state;
+             return {
+               register
+             }
+           }
+           export default connect(
+              mapStateToProps
+           )(App);
+         ```
+         
+       - 引入React Redux
+     ```
+     ```
+        this.props.dispatch(fetchRegister());
+     ```
    - redux详细讲解
-
+     -  http://cn.redux.js.org/docs/basics/DataFlow.html
 ## typescript引入
    - action
    - typescrip详细讲解
