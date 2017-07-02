@@ -374,21 +374,14 @@ const register = (state = {}, action:any) => {
      - 原理: 1)web-dev-server开一个端口为port1: mock server   2)express 开一个端口为port2: proxy server  3)express路由匹配方式，返回假数据
                 
    - 支持本地访问， ip可访问
-
+     ```
+      //待补充
+     ```
    - fetch-mock vs express-mock: 
      - fetch-mock没有真正发送http请求,所有本地mock可以模拟各种 http status  
      - fetch-mock data支持热编译 
      - express-mock支持本地跨域请求远程服务器, 并且可以真实登录数据
      - express-mock支持部分接口mock,部分接口走远程
 
-        支持watch 启动
-https://medium.com/@pcruz7/frontend-development-with-webpack-json-server-tape-and-npm-pt-1-62c7601b62c1
-https://doc.webpack-china.org/configuration/dev-server/#devserver-proxy
-
-       https://www.npmjs.com/package/http-proxy-middleware
-https://juejin.im/entry/59352c810ce463005728ef49
-https://github.com/luckyjing/mock2easy-middleware
-
-  支持变更热编译，浏览器自动刷新:  https://medium.com/@pcruz7/frontend-development-with-webpack-json-server-tape-and-npm-pt-1-62c7601b62c1
-http://nikolay.rocks/2016-01-13-connect-webpack-to-backend
-http://www.expressjs.com.cn/guide/routing.html
+   - express详细讲解
+     - http://www.expressjs.com.cn/guide/routing.html
