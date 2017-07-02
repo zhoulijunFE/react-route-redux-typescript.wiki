@@ -48,6 +48,13 @@
    -  https://github.com/xiaoyann/webpack-react-redux-es6-boilerplate
    -  https://facebook.github.io/react/docs/installation.html#creating-a-new-application
 
+## react
+   - react详细讲解
+    - https://facebook.github.io/react/community/support.html
+   - 生命周期
+   ![image](http://static.codeceo.com/images/2016/03/ajs-life.png)
+    - http://www.codeceo.com/article/reactjs-life-circle-event.html
+
 ## redux引入, 结合react
    ![image](http://facebook.github.io/flux/img/flux-simple-f8-diagram-with-client-action-1300w.png) 
 
@@ -186,6 +193,7 @@ const register = (state = {}, action:any) => {
      
    - react-router详细讲解
      - https://react-guide.github.io/react-router-cn/docs/Introduction.html
+     - 原理: http://zhenhua-lee.github.io/react/history.html
 
 ## promise、fetch引入
    - promise:  可用于:异步调用比如 ajax多层嵌套的处理方式:  promise then 、async await(基于promise实现)
@@ -369,6 +377,7 @@ const register = (state = {}, action:any) => {
    - webpack详细讲解
      - https://doc.webpack-china.org
      - https://fakefish.github.io/react-webpack-cookbook/index.html
+     - https://mrshi.gitbooks.io/survivejs_webpack_chinese/chapter3-3.html
      - 打包原理: https://cnodejs.org/topic/5867bb575eac96bb04d3e301
 
 ## 国际化实现
