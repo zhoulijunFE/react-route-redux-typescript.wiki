@@ -1,5 +1,6 @@
 ## 项目结构规划
-   docs                                # 项目文档
+  ```
+   docs                                 # 项目文档
    tests                               # 其他测试文件
    mock                                # mock server/data
    node_modules                        
@@ -39,15 +40,16 @@
     tsconfig.js                        # ts配置文件
     package.json                        
     READNE.md
-
-    -  http://div.ioopic/1782
+```
+-   http://div.ioopic/1782
 
 ## 基本代码结构生成
    -  https://github.com/StevenIseki/react-router-webpack-example
    -  https://github.com/xiaoyann/webpack-react-redux-es6-boilerplate
 
 ## redux引入, 结合react
-   
+   ![image](http://facebook.github.io/flux/img/flux-simple-f8-diagram-with-client-action-1300w.png) 
+
 -   action
 ```
 const requestRegister = () => ({
