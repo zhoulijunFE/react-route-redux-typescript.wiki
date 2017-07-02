@@ -181,28 +181,85 @@ const register = (state = {}, action:any) => {
      - https://react-guide.github.io/react-router-cn/docs/Introduction.html
 
 ## promise、fetch引入
-   - promise
-   - fetch
+   - promise:  可用于:异步调用比如 ajax多层嵌套的处理方式:  promise then 、async await(基于promise实现)
+     ```
+     var promise = new Promise(function(resolve, reject) {
+       if (/* 异步操作成功 */){
+         resolve(value);
+       } else {
+         reject(error);
+       }
+     });
+
+     then: 链式操作 \ catch异常处理
+      - then添加resolve, reject两个函数传入到new Promise(function(resolve, reject))
+      - then中包含return, 会继续执行下一个then, 不会退出整个promise
+     promise.then(function(value) {
+        // success
+     }, function(value) {
+       // failure
+     }).catch(function(error) {
+       // error deal
+     });
+     ```
+   - fetch: 封装了Promise实现, fetch函数内部操作promise对象. 
+            比如respons.json(), 但fetch外部方法handle等返回promise对象,需要嵌套promise)
+     ```
+     fetch('url')  
+       .then(function(response) {
+          if(response.status === 200){ // 先判断response status
+            return response.json(); //response.json()是promise对象
+          }  
+       })  
+      .then(function(data) {  
+          return Promise.resolve(data); 
+      })  
+     .catch(function(error) {  
+         log('Request failed', error)  
+     });
+     ```
+   - fetch组合promise
+     ```
+      return new Promise((resolve, reject) => { //否则需要resolve, reject地方都需要return Promise.resolve()  
+        fetch(url, {
+            credentials: 'include',
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+                "X-Requested-With": "XMLHttpRequest",
+                "x-source": "web"
+            },
+            body: opts
+        })
+        .then(response => {
+           if (checkStatus(response)) {
+              return response.json();
+           }
+         })
+         .then(data => {
+            if (checkCode(data)) {
+               resolve(data);
+            } else {
+               reject();
+            }
+         }).catch(error => {
+               handleError(reject, error)
+         })
+       })
+     }
+     ```
+
    - promise详细讲解
+     - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
+     - https://developers.google.com/web/fundamentals/getting-started/primers/promises?hl=zh-cn
+     - https://wohugb.gitbooks.io/ecmascript-6/content/docs/promise.html
 
+   - fetch详细讲解
+     - https://developers.google.com/web/updates/2015/03/introduction-to-fetch
+     - http参数设置: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 
-es6 : https://wohugb.gitbooks.io/ecmascript-6/content/docs/promise.html
-
-promise:  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
-               https://developers.google.com/web/fundamentals/getting-started/primers/promises?hl=zh-cn
-fetch and new Promise object to get API results: https://codereview.stackexchange.com/questions/123577/using-fetch-and-a-new-promise-object-to-get-api-results
-             http://wwsun.github.io/posts/fetch-api-intro.html
-             https://developers.google.com/web/updates/2015/03/introduction-to-fetch
-       1.promise: https://wohugb.gitbooks.io/ecmascript-6/content/docs/promise.html（resolve\reject参数关系、回调过程、then 执行原理        ajax多层嵌套的处理方式:  promise then\  async await(基于promise实现)
-         2.fetch promise 组合原理(fetch函数内部操作promise对象promise比如respons.json(), 但fetch外部方法handle等返回promise对象,需要嵌套promise)
-         3. fetch 请求头部配置 : https://developer.mozilla.org/en-US/docs/Web/HTTP
-         4.fetch -mock引入:  https://www.npmjs.com/package/fetch-mock
-
-
-fetch-mock: http://www.wheresrhys.co.uk/fetch-mock/
-    fetch-mock vs express-mock:  1)响应模拟  2）mock data 修改是否热编译 3）localhost跨域
-
-## webpack
+   ## webpack
    - 编译ts、tsx
    - 编译js、jsx
    - 编译scss、css
@@ -248,3 +305,6 @@ webpack 打包去重复原理： https://cnodejs.org/topic/5867bb575eac96bb04d3e
 
 ## mock server模拟
    - 支持本地访问， ip可访问
+         4.fetch -mock引入:  https://www.npmjs.com/package/fetch-mock
+fetch-mock: http://www.wheresrhys.co.uk/fetch-mock/
+    fetch-mock vs express-mock:  1)响应模拟  2）mock data 修改是否热编译 3）localhost跨域
