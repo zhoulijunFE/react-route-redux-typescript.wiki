@@ -47,10 +47,36 @@
    -  https://github.com/xiaoyann/webpack-react-redux-es6-boilerplate
 
 ## redux引入, 结合react
+   
    - action
-   - dipatch
+    ``const requestRegister = () => ({
+         type: actionType.REQUEST_REGISTER
+      })
+
+      const receiveRegister = (register: object) => ({
+         type: actionType.RECEIVE_REGISTER,
+         register
+      })``
+   - dipatch()
+     ``export const fetchRegister = (opts?:object) => (dispatch:any, getState:Function) => {
+         dispatch(requestRegister())
+         return service.register(opts).then(data => {
+              dispatch(receiveRegister(data))
+         }, data => {
+         dispatch(receiveRegister(data))
+      })
+     }``
    - reducer
+     ``const register = (state = {}, action:any) => {
+         switch (action.type) {
+           case actionType.RECEIVE_REGISTER:
+             return action.register
+           default:
+             return state
+         }
+     }``
    - redux结合react
+     
    - redux详细讲解
 
 ## typescript引入
