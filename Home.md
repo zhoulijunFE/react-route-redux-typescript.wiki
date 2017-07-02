@@ -1,6 +1,6 @@
 ## 项目结构规划
   ```
-   docs                                 # 项目文档
+   docs                                # 项目文档
    tests                               # 其他测试文件
    mock                                # mock server/data
    node_modules                        
@@ -50,10 +50,11 @@
 
 ## react
    - react详细讲解
-    - https://facebook.github.io/react/community/support.html
+     - https://facebook.github.io/react/community/support.html
    - 生命周期
+     - http://www.codeceo.com/article/reactjs-life-circle-event.html
    ![image](http://static.codeceo.com/images/2016/03/ajs-life.png)
-    - http://www.codeceo.com/article/reactjs-life-circle-event.html
+    
 
 ## redux引入, 结合react
    ![image](http://facebook.github.io/flux/img/flux-simple-f8-diagram-with-client-action-1300w.png) 
@@ -372,7 +373,7 @@ const register = (state = {}, action:any) => {
   ```
    - 支持变更热编译,浏览器自动刷新
      ```
-       //待补充
+       //TODO(zhoulj)
      ```
    - webpack详细讲解
      - https://doc.webpack-china.org
@@ -382,7 +383,7 @@ const register = (state = {}, action:any) => {
 
 ## 国际化实现
     ```
-     //待补充
+     //TODO(zhoulj)
     ```
 
 ## mock server模拟
@@ -393,7 +394,7 @@ const register = (state = {}, action:any) => {
                 
    - 支持本地访问， ip可访问
      ```
-      //待补充
+      //TODO(zhoulj)
      ```
    - fetch-mock vs express-mock: 
      - fetch-mock没有真正发送http请求,所有本地mock可以模拟各种 http status  
