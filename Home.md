@@ -202,7 +202,7 @@ const register = (state = {}, action:any) => {
        // error deal
      });
      ```
-   - fetch: 封装了Promise实现, fetch函数内部操作promise对象. 
+   - fetch: 封装了ajax、Promise实现, fetch函数内部操作promise对象. 
             比如respons.json(), 但fetch外部方法handle等返回promise对象,需要嵌套promise)
      ```
      fetch('url')  
@@ -257,7 +257,7 @@ const register = (state = {}, action:any) => {
 
    - fetch详细讲解
      - https://developers.google.com/web/updates/2015/03/introduction-to-fetch
-     - http参数设置: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
+     - fetch http参数设置: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
 
    ## webpack
    - 编译ts、tsx
