@@ -51,6 +51,9 @@
 ## 代码规范
    - https://github.com/JasonBoy/javascript/tree/master/react
 
+## es6
+   - http://es6.ruanyifeng.com/
+
 ## react
    - react详细讲解
      - https://facebook.github.io/react/community/support.html
