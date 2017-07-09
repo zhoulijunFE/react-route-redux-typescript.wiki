@@ -162,6 +162,7 @@ const register = (state = {}, action:any) => {
 
    - typescrip详细讲解
      - https://www.typescriptlang.org/docs
+     - 中文: https://www.tslang.cn/
 
 ## react-router引入
    - 路由基本
