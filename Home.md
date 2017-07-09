@@ -48,6 +48,9 @@
    -  https://github.com/xiaoyann/webpack-react-redux-es6-boilerplate
    -  https://facebook.github.io/react/docs/installation.html#creating-a-new-application
 
+## 代码规范
+   - https://github.com/JasonBoy/javascript/tree/master/react
+
 ## react
    - react详细讲解
      - https://facebook.github.io/react/community/support.html
