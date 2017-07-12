@@ -50,6 +50,7 @@
 
 ## 代码规范
    - https://github.com/JasonBoy/javascript/tree/master/react
+   - https://github.com/ecomfe/spec/blob/master/javascript-style-guide.md
 
 ## es6
    - http://es6.ruanyifeng.com/
