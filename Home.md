@@ -17,7 +17,7 @@
     |   |   |-- *.tsx
     |   |-- service                    # 项目service
     |   |   |-- *.ts
-    |   |-- css                        # 项目css
+    |   |-- statics                    # 项目css
     |   |   |-- *.scss
     |   |   |-- index.ts
     |   |-- locale                     # 国际化文件
