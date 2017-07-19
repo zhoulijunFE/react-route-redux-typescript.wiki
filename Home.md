@@ -13,7 +13,7 @@
     |   |   |-- action.ts         
     |   |-- reducers                   # 项目reducer
     |   |   |-- index.ts
-    |   |-- containers                 # 项目view 
+    |   |-- views                 # 项目view 
     |   |   |-- *.tsx
     |   |-- service                    # 项目service
     |   |   |-- *.ts
